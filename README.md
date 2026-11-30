@@ -8,7 +8,7 @@
 - `assets/` … 共通CSS・画像
 
 ## 公開前のメモ
-- いまは全ページに `<meta name="robots" content="noindex">` が入っています（プレオープン）。検索に出してOKになったら、`index.html`・`column/`・`privacy.html` からこの行を消し、サーチコンソールに `sitemap.xml` を送信します。
+- 2026-11-30 に公開（`index.html`・`column/`・`privacy.html` の noindex を外しました）。サーチコンソールに `sitemap.xml` を送信します。
 - `works/` のサンプルは架空のお店なので、noindex のままにしておきます。
 
 ## 独自ドメイン
