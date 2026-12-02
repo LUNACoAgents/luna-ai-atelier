@@ -115,6 +115,11 @@
     say('メールアプリで下書きを開きました。開かない場合は「相談内容ごとコピー」を使ってください。');
   });
 
+  document.querySelectorAll('[data-monitor]').forEach(link => link.addEventListener('click', () => {
+    const box = form.querySelector('input[value="モニターに応募"]');
+    if (box) box.checked = true;
+  }));
+
   copyDraft?.addEventListener('click', () => {
     const { body } = draft();
     copyText(`宛先：${address}\n\n${body}`, '相談内容をコピーしました。メールの本文に貼り付けて、上のアドレスへ送ってください。');
