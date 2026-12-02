@@ -234,3 +234,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .consult .btn { justify-self:stretch; width:100%; }
   .case-points li { padding-left:46px; }
 }
+
+/* Monitor offer */
+.monitor { background:var(--atelier-ink); color:#fff; padding:clamp(40px,6vw,72px) 0; }
+.monitor-inner { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(24px,5vw,64px); align-items:center; }
+.monitor-badge { display:inline-block; margin:0 0 12px; padding:3px 12px; background:var(--atelier-gold); color:var(--atelier-ink); font-weight:700; font-size:.85rem; letter-spacing:.08em; border-radius:2px; }
+.monitor h2 { font:500 clamp(1.5rem,3vw,2.3rem)/1.5 var(--atelier-serif); margin:0 0 14px; letter-spacing:.04em; }
+.monitor-copy p:last-child { color:#d3dee2; font-size:15px; line-height:2; margin:0; }
+.monitor-offer { border:1px solid #d8b57c66; padding:clamp(22px,3.5vw,34px); background:#ffffff08; }
+.monitor-price { margin:0 0 14px; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+.monitor-price s { color:#aebdc2; font-size:1.05rem; }
+.monitor-price span { color:#d8b57c; }
+.monitor-price b { font:500 clamp(2.2rem,5vw,3.1rem)/1.1 var(--atelier-display); color:#e9c98f; font-weight:600; }
+.monitor-price small { color:#d3dee2; }
+.monitor-offer ul { margin:0 0 20px; padding-left:1.15em; color:#d3dee2; font-size:14px; line-height:1.9; }
+.monitor-offer .btn { display:inline-block; }
+@media (max-width:850px) { .monitor-inner { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:600px) { .monitor-offer .btn { display:block; text-align:center; } }
