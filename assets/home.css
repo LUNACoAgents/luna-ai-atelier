@@ -195,3 +195,27 @@ details{border-top:1px solid var(--line);padding:22px 0}details:last-child{borde
 .reveal:focus-within{opacity:1;transform:none}
 @media(max-width:600px){.main-plan{grid-template-columns:minmax(0,1fr)}.main-plan .amt{font-size:clamp(35px,11vw,51px)}.atelier-home .nav a{font-size:14px}.stats-intro{display:block}.stats-intro small{margin-top:4px}.atelier-home .lead{font-size:16px}.mobile-contact a{font-size:14px}}
 @media(max-width:360px){.atelier-home .nav ul li:first-child{display:none}}
+/* スマホ用メニュー（トップは800px以下で切り替え） */
+@media(max-width:800px){
+  .atelier-home .nav nav{display:flex;align-items:center;gap:12px}
+  .atelier-home .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 11px;background:transparent;border:1px solid #ffffff40;border-radius:3px;cursor:pointer}
+  .atelier-home .menu-btn span{display:block;height:1.5px;background:#fff;transition:transform .2s,opacity .2s}
+  .atelier-home .nav.is-open .menu-btn span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .atelier-home .nav.is-open .menu-btn span:nth-child(2){opacity:0}
+  .atelier-home .nav.is-open .menu-btn span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+  .atelier-home .nav.is-open{background:#10232d}
+  .atelier-home .nav.is-open nav ul{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:6px 24px 22px;background:#10232d;border-top:1px solid #ffffff1f;box-shadow:0 18px 30px rgba(0,0,0,.3)}
+  .atelier-home .nav.is-open nav ul li:not(.keep),.atelier-home .nav.is-open nav ul li:first-child{display:block}
+  .atelier-home .nav.is-open nav ul a{display:block;padding:14px 2px;font-size:15px;border-bottom:1px solid #ffffff1a}
+  .atelier-home .nav.is-open nav ul a.cta{display:block;margin-top:16px;padding:13px;text-align:center;border-bottom:0}
+  .atelier-home .nav .cta{white-space:nowrap}
+}
+@media(max-width:600px){
+  /* 閉じているときは「無料相談」とメニューボタンだけにして窮屈さをなくす（コラムはメニュー内にあります） */
+  .atelier-home .nav.has-menu:not(.is-open) ul li.keep:not(:last-child){display:none}
+}
+@media(max-width:360px){
+  .atelier-home .nav nav{gap:8px}
+  .atelier-home .menu-btn{width:40px;height:40px;padding:0 10px}
+  .atelier-home .nav:not(.is-open) .cta{padding:10px 12px}
+}
