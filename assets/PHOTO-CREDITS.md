@@ -136,3 +136,12 @@ Edit this original photorealistic Japanese restaurant website hero photo. The fo
 
 ## Re・ベールの制作事例
 [Re・ベール公式サイト](https://www.reveil-niigata.com/)のトップで最初に表示される住宅外観写真を、掲載許可を得て制作事例カードに使用しています。
+
+## 制作風景1（2026-12-03）
+
+`atelier-hero-studio-daylight.jpg` と `atelier-hero-studio-daylight-mobile.jpg` は、利用者が選んだImageGenの制作風景1を画面幅ごとに書き出した画像です。
+
+### 生成プロンプト
+
+Create ONE original 3:2 landscape editorial photograph for the first full-width homepage hero slide of LUNA AI ATELIER, a small Japanese web and graphic design studio for local businesses in Saitama. Authentic editorial photograph with refined restraint, believable unposed materials, soft natural window daylight and quiet natural color. The actual HTML headline will be overlaid on the left: keep the left 37% of the scene quietly dark neutral, deep blue-gray or warm shadow, realistically lit, with no major subjects. Place the principal interest at about 62–76% width, with some breathing space on the far right; make it still readable in a mobile 1.46:1 crop. A recognizable Japanese small-business website can appear on screen as a realistic image-led layout with abstract lines only, no legible text. No visible brand logos, no words or watermark, no graphic ornaments, no collage, no halo or artificial lighting effect.
+An independent Japanese web designer's studio in clear late-morning light. View at seated eye height into a compact studio desk from a side doorway. On the right of the walnut worktable is a practical open laptop with a small Japanese seasonal restaurant website mockup on screen; its image shows a warm wood storefront, green leaves, and inviting daylight. One ordinary upright smartphone, on a clean understated wooden stand just beside the laptop, shows the same page adapted for mobile, physically plausible scale. One ceramic mug, two paper proofs with subtle shapes and a pencil. Soft cool wall shadow on left, warm daylight on walnut and shown shop image on right. Modest independent studio, no people and no display showroom.
