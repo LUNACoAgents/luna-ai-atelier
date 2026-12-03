@@ -150,3 +150,25 @@ An independent Japanese web designer's studio in clear late-morning light. View 
 
 ## シェア用画像（OGP）
 `ogp-daylight.jpg`（1200×630）は、`atelier-hero-studio-daylight.jpg` にロゴと文字を重ねて書き出した画像です。SNSのキャッシュを避けるため、旧 `ogp.jpg` から名前を変えています。
+
+## 飲食のトップ写真（2026-12-04）
+
+- `works/restaurant/images/seasonal-charcoal-lunch.jpg` は「季節の食卓 ひと匙」のトップ用。制作候補「新1」の炭火焼きの定食。
+- `assets/img/gallery/gallery-dining-craft.jpg` はAtelierの飲食スライド用。制作候補「新4」の一皿を仕上げる料理人。
+
+ImageGenで生成した制作サンプル用の写真です。
+
+<details>
+<summary>生成時の指示</summary>
+
+Create one original 3:2 landscape photorealistic editorial photograph for the rotating restaurant slide on LUNA AI ATELIER, a Japanese website design studio for independent businesses in Saitama. The photo should let a local shop owner picture the care in their own business being shown this thoughtfully. This is a believable small, contemporary Japanese neighborhood restaurant, photograph from a skilled local photographer, tasteful real daylight, honest wood and ceramics, balanced soft color with natural contrast, no orange filter, no staged luxury hotel or vast empty room. Keep principal visual interest centered at roughly 59–75 percent of width and 46–65 percent height, with a calm unbusy context on the left that can fade under the website's text overlay. Keep relevant details away from extreme right edge for responsive cropping. Use true-to-life camera perspective, realistic scale and daylight. No readable signs, text, brand logo, or watermark, no collage.
+
+**新1**
+
+Photograph a generous but realistic single lunch set on a warm oak two-person table: charcoal grilled chicken with crisp lightly browned skin and a visible slice of sudachi, handmade glazed white main plate with broccolini, one restaurant sized rice bowl and soup bowl on their appropriate left and right, two small seasonal side dishes, one ordinary pair of chopsticks on a rest. Attractive aroma and credible food texture, color from ordinary vegetables. The focus is the meal to the center-right, seated diagonal camera position with diffused window light and natural dark sweep of wood on the left. In softened middle distance show a modest local dining room with an unmistakable separate second table with chairs, and enough room to sit and walk. Keep the place warmly practical, no extra huge empty floor.
+
+**新4**
+
+Natural working portrait of a middle aged Japanese chef with dark hair in a plain indigo cotton apron in a compact independent Japanese lunch kitchen. On the right, at a clean light-oak pass, the chef quietly places a single cooked seasonal vegetable with one pair of silver chef's plating tweezers onto a dark handmade plate with a small fillet of char-grilled river fish and summer vegetables. Capture one well defined real hand holding the utensil, the left hand resting naturally near the edge, side profile focused down, no theatrical gestures. Window supplies summer daylight, pared-back small kitchen with plain prep containers softly visible, professionally clean. The food, action, and feeling of care are visible together. Detailed textures and candid natural stance.
+
+</details>
