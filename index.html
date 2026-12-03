@@ -22,11 +22,12 @@
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"LUNA AI ATELIER","url":"https://atelier.lunaaiagents.com/","description":"さいたま市・大宮周辺の小さなお店・個人事業者向けのホームページ制作、リール動画制作、チラシ制作。","email":"atelier@lunaaiagents.com","areaServed":["さいたま市","大宮","東大宮"],"priceRange":"¥15,000〜¥100,000",
 "makesOffer":[{"@type":"Offer","name":"ホームページ制作パッケージ","price":"100000","priceCurrency":"JPY"},{"@type":"Offer","name":"保守スタンダード（月額）","price":"10000","priceCurrency":"JPY"}]}
 </script>
-<link rel="stylesheet" href="assets/home.css?v=20261203-photo-labels">
+<link rel="stylesheet" href="assets/home.css?v=20261203-menu">
 <link rel="stylesheet" href="assets/atelier.css?v=20261202-monitor">
 <link rel="stylesheet" href="assets/gallery.css?v=20261128">
 <script src="assets/gallery.js?v=20261128" defer></script>
 <script src="assets/home.js?v=20261202-monitor" defer></script>
+<script src="assets/nav.js?v=20261203" defer></script>
 </head>
 <body class="atelier-home">
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -34,14 +35,14 @@
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="./" aria-label="LUNA AI ATELIER ホーム"><img class="brand-mark" src="assets/img/investclub-moon.svg" alt="" width="40" height="40"><span class="brand-word">LUNA AI <span>ATELIER</span></span></a>
-    <nav aria-label="サイトメニュー"><ul>
+    <nav aria-label="サイトメニュー"><ul id="site-menu">
       <li><a href="#works">制作サンプル</a></li>
       <li><a href="#price">料金</a></li>
       <li><a href="#faq">よくある質問</a></li>
       <li><a href="#maker">つくる人</a></li>
       <li class="keep"><a href="column/">コラム</a></li>
       <li class="keep"><a class="cta" href="#contact">無料相談</a></li>
-    </ul></nav>
+    </ul><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="メニューを開く" hidden><span></span><span></span><span></span></button></nav>
   </div>
 </header>
 
@@ -262,7 +263,7 @@
 
     <div class="main-plan">
       <div class="l">
-        <span class="tag2">いちばん人気</span>
+        <span class="tag2">おすすめ</span>
         <h3>ホームページ制作パッケージ</h3>
         <div class="amt">100,000円<small>（税込）</small></div>
         <p>下記の内容を、ホームページの制作から公開まで一式でお作りします。ページ数や予約などの機能については、事前のお見積りでご案内します。</p>
