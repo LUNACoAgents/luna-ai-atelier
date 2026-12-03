@@ -48,3 +48,88 @@ Use case: photorealistic-natural. Asset: the main website hero photograph for LU
 - `gallery-flowers.jpg` — [Pexels 29190263](https://www.pexels.com/photo/29190263/)
 - `gallery-worktable.jpg` — [Pexels 8367791](https://www.pexels.com/photo/8367791/)
 - `gallery-dining-evening.jpg` — [Pexels 36092417](https://www.pexels.com/photo/36092417/)
+
+## 写真の更新（2026-12-03）
+
+以下の写真はImageGenで生成した制作サンプル用の素材です。
+
+- `assets/img/studio-desk-local.jpg`
+- `assets/img/portfolio/kids-{hero,art,table}-local.jpg`
+- `assets/img/portfolio/senior-{hero,time,game}-local.jpg`
+- `assets/img/portfolio/flower-{shop,single,bouquet,workshop}-local.jpg`
+- `assets/img/portfolio/dining-coffee-local.jpg`
+- `assets/img/portfolio/roof-gutter-local.jpg`
+- `works/restaurant/images/seasonal-table-room.jpg`
+
+<details>
+<summary>生成時の指示</summary>
+
+**今回の写真に共通する指示**
+
+Create one original landscape 3:2 photorealistic editorial photograph for a Japanese small-business website designed in Saitama. It should feel like an observant local professional photographer visited the everyday setting, with real practical room scale, quiet daylight, restrained color, lifelike skin and hands where relevant, subtle wall or wood textures and believable chairs and tools. Make the main subject recognizable at a thumbnail and keep key content inside the middle-right area for a separately overlaid webpage heading. No writing, logos, signatures, graphic elements, visible brand screen, image grids, or watermarks.
+
+**子どもの居場所・メイン**
+
+A modest contemporary Japanese neighborhood after-school activity room, wide at seated eye level. Three Japanese elementary-school children concentrating on their own origami and color pencil art around a light oak activity table, and one Japanese adult staff member offers gentle help at the far side. Candid scene, focus on activity and calm atmosphere, age-appropriate practical everyday clothes and chairs, ample space between seats. Japanese school-style low cubbies with plain baskets and daylight from a side window. Observed independently, not classroom posing.
+
+**子どもの居場所・創作**
+
+Mid-close documentary image showing two elementary-age Japanese children from the shoulders down at an after-school table, carefully using different colored pencils to draw leaves and a small house on two plain papers. Natural gripping hands, one pencil per drawing hand, smoothed and slightly scuffed wood table. Put the real artwork and pencils front and center; faces optional and out of focus. Quiet side-window daylight, a few sheets of origami paper.
+
+**子どもの居場所・机を囲む時間**
+
+Three Japanese primary-school children at a modest wood table in an independent Japanese community after-school room. They are playing a simple, plausible tabletop game with a few matte geometric wooden tiles and a small wood grid board, in soft midday window light, one child's friend looking as another places a tile, photographed from near table height and slightly behind a shoulder. Generous natural elbow room and visibly separate chairs. Gentle atmosphere with no staged smiles or flashy toys.
+
+**シニアの居場所・メイン**
+
+A welcoming real-scale Japanese neighborhood senior community space, on a bright overcast morning. Three older Japanese adults, an older man in a navy knit vest and two older women in casual cardigans, sitting at an accessible rectangular oak table, in relaxed conversation over plain ceramic cups, one is naturally smiling at another, everyday believable movement. A Japanese community lounge with plain off-white walls, wood chairs with backs, subtle indoor plants and diffuse daylight. Group composed on center-right, unposed warm neighborhood setting, no institutional uniforms or overdone luxury.
+
+**シニアの居場所・お茶の時間**
+
+Quiet editorial photo of a Japanese woman in her late seventies and a Japanese man of a similar age, listening to each other over green tea in simple glazed cups on a wooden table in a small Japanese community lounge. Natural gray hair and skin, cream cardigan and blue cotton overshirt, half-body, photographed from slightly off-axis at sitting height in soft morning window light. The attention they give one another is the point of the picture. No posing or signage.
+
+**シニアの居場所・趣味**
+
+One original photorealistic 3:2 landscape editorial photo for a small Japanese senior day community center in Saitama. Two Japanese older adults at an oak table quietly enjoying a game with unbranded black and white reversible flat round discs on a physically correct matte green board with precisely eight rows and eight columns of square cells. Muted side daylight and chairs with backs, classroom-like comfortable real community room. Main focus on one older Japanese person's natural hand carefully turning over a single disc near the right of center; most squares empty, a small mid-game group of discs close to the center. No lettering, symbols, badges, boxes, other markings, or text on board or pieces. Only normal hand and upper torso framing, no posing, tactile natural imperfections, neutral warmth. The photo should immediately look like a recognizable Japanese senior community activity, with correct game objects and spacing.
+
+**花屋・ご自宅用の一輪**
+
+Quiet still life for a local Japanese florist: a modest hand-blown clear narrow-necked vase on a slightly marked light oak table, one graceful blush seasonal stem and a small spring branch, distinct clean shape, strong sense of real scale. Soft cloudy daylight through a side window, light warm plaster background and natural leafy shadow, elegant modest home atmosphere. No bouquet here, no people or packaging.
+
+**ホームページ制作・作業風景**
+
+A polished but natural Japanese independent web designer's desk by a window. Straight-on at 3/4 eye level, one open laptop shows an original website mock-up with an image of a small Japanese wood-front cafe on a neutral cream and olive page and only tiny abstract lines, a plain ruled notebook and a few subtle print swatches on lightly grained warm wood. No people, just documentary studio still life, side daylight and natural perspective. No legible writing or letters anywhere, including on the screen.
+
+**飲食・ハンドドリップ**
+
+A tactile coffee photograph at a small independent Japanese seasonal restaurant, with exactly one bone-white ceramic pour-over dripper resting on a glass server on a honey-colored wood counter and one simple cup alongside. Natural window light from the right, one subtle steam wisp if appropriate, visible texture in the ceramic and grain. Portrait-free quiet still life with authentic brewing equipment and a lightly out-of-focus warm wood setting, no visible hands.
+
+**制作サンプル用に選んだ既存の生成写真の共通指示**
+
+Use case: photorealistic-natural. Create ONE original wide horizontal editorial photograph, landscape 3:2 or wider, for the homepage hero of LUNA AI ATELIER, a Japanese web design studio serving small independent businesses. The picture should help a business owner recognize the pride and care in their everyday work and imagine that same care shown on their own website. An image taken on location by a skilled commercial photographer, restrained Japanese editorial art direction, natural balanced colors, convincing material textures, believable optics and shadows, gently imperfect details, no showroom staging, no aggressive bokeh, no synthetic CGI sheen, no overly orange color grade. Keep the main point of interest just right of center (roughly between 55% and 76% width), with natural visual space on the left for a separately added web headline. Keep the principal subject clear at a mobile crop as well. No in-image text, legible label, signage, recognizable brand product or logo, watermark, graphic overlay, grid or collage.
+
+**窓辺の季節の定食**
+
+A neighborhood Japanese restaurant in the quiet mid-morning, simple hand-thrown off-white plate of miso-grilled salmon, broccolini and roasted root vegetables, one speckled rice bowl and a small lacquer miso-soup bowl on an unvarnished elm table, chopsticks neatly placed; subject at right, shown at a seated 45 degree angle, with window daylight from the right and one empty chair soft in the distance. Food portions, moisture and textures look real. Honest, inviting lunch.
+
+**外壁と雨樋の納まり**
+
+A thoughtful medium-close architecture photo of a real-looking older Japanese home with a renewed graphite standing-seam steel facade, accurately built galvanized charcoal gutter and vertical downspout, clean visible joints, dark aluminum window reveal and cedar soffit, light subtle scratches on the zinc, a faint reflected green tree in the window. Camera looking gently upward from street-level, shadow of foliage and daylight graze across these materials. Keep enough recognizable facade to feel like someone's home, with joinery and downpipe clearly distinguishable just right of center. No extreme abstract crop.
+
+**季節の花を束ねる手元**
+
+Inside a thoughtful small Japanese florist shop, portrait-free candid view in a single landscape frame. At mid-right a florist in a plain slate linen apron holds the stems of a loose handmade bouquet of coral ranunculus, white sweet peas, pale mauve spring stems and restrained airy greens. Hands and stems anatomically and botanically convincing, real loose lengths, small leaves naturally on a wooden worktable. Daylight across petals, no dramatic posed gesture and no perfect bouquet symmetry.
+
+**朝の店先に並ぶ切り花**
+
+A tiny welcoming Japanese neighborhood florist as seen from the open doorway in the morning. On the right, a thoughtful lineup of deep green, cream, pale yellow and dusty pink loose seasonal stems arranged at different heights in simple dark green or galvanized florist buckets with a slightly worn oak display, just a couple of bouquets wrapped in kraft paper. Real flower shop proportions, daylight from the open door, visible detail in petals. Keep left doorway calm. No storefront signs, price cards, storefront identity, no overstuffed floral wall.
+
+**贈るために包んだ花束**
+
+A small hand-tied bouquet of real-looking ivory ranunculus, pale plum sweet peas and twiggy greens, loosely wrapped in a single natural warm-gray paper jacket, resting at a slight diagonal on a lightly marked oak florist counter. The bouquet opens toward the upper right, blooms catch high soft side daylight and stand out on a calm lime-plaster backdrop. Small natural petal variations, weight and physics of paper, minimal uncluttered editorial gift photography and appropriate flower scale.
+
+**飲食の客席を足す修正**
+
+Edit this original photorealistic Japanese restaurant website hero photo. The foreground salmon set lunch, handmade dishes, oak dining table and near chair, sunlight through the right windows, realistic warm neutral color, and landscape 3:2 crop should stay recognizable and very consistent. The immediate priority is to correct an empty, disproportionately large-looking dining room behind the food. Fill the large empty left side of the wooden floor with TWO distinct normal café-scale oak dining tables with chairs, clearly identifiable in the finished image, like an actual small twelve-seat independent Japanese lunch restaurant ready to open: a two-top along the left wall in the middle distance with two chairs face to face, and a second compact two-top farther back with two chairs. Space them realistically along the left edge with the long sides in perspective, and preserve a SINGLE clear continuous aisle between those tables and the foreground window table, leading all the way back to the fabric-curtained door; people must be able to comfortably walk, pull out each chair and sit without another item in their way. Give the background the depth of a compact neighborhood shop, and show legs grounded in the correct perspective. Add simple believable small setting details to one background table only, a small ceramic cup and two aligned chopstick rests, as if opening soon. The nearest background table can pass partly out of frame to the left to make the room feel pleasantly lived-in. The foreground lunch and window must stay in sharp focus on the right, while the additional tables and chairs are softened slightly but readable, no extreme bokeh. Authentic documentary-style photo with subtle irregular real surfaces, no posing, no mannequins, no text, no logo, no watermark.
+
+</details>
