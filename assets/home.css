@@ -154,7 +154,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #bc
 ul.checks{list-style:none;display:grid;gap:0}ul.checks li{font-size:15px;line-height:1.9;padding:20px 0 20px 28px;border-top:1px solid #cdd7d2;position:relative}ul.checks li::before{content:"";position:absolute;left:1px;top:28px;width:9px;height:9px;border:1px solid #8b744e;transform:rotate(45deg)}ul.checks b{font-weight:500;color:#243b3c}
 .svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.svc{min-width:0;border-bottom:1px solid var(--line);padding-bottom:24px}
 .service-photo{aspect-ratio:1.35;overflow:hidden;margin-bottom:24px;position:relative}.service-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.svc:hover .service-photo img{transform:scale(1.05)}
-.svc .ic{display:none}.svc h3{font-family:var(--serif);font-size:23px;font-weight:500}.svc p{font-size:15px;color:var(--muted);margin-top:12px}.svc .price{font-family:var(--display);color:var(--navy);font-size:26px;margin-top:22px}.svc .price small{font-family:"Noto Sans JP",sans-serif;font-size:13px;color:var(--muted);margin-left:6px;display:inline-block}
+.svc .ic{display:none}.svc h3{font-family:var(--serif);font-size:23px;font-weight:500}.svc p{font-size:15px;color:var(--muted);margin-top:12px}.svc .price{font-family:var(--display);color:var(--navy);font-size:26px;margin-top:22px;font-variant-numeric:lining-nums}.svc .price small{font-family:"Noto Sans JP",sans-serif;font-size:13px;color:var(--muted);margin-left:6px;display:inline-block}
 .photo-story{min-height:380px;isolation:isolate;display:grid;place-items:center;overflow:hidden;color:#fff;text-align:center;background:#1b3439;position:relative}.photo-story>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 65%;z-index:-3}.photo-story::before{content:"";position:absolute;inset:0;background:#071d2ba3;z-index:-2}.photo-story .story-en{font:italic clamp(55px,8vw,104px)/1.1 var(--display);color:#ead7ba;letter-spacing:-.025em}.photo-story p{font-family:var(--serif);font-size:clamp(17px,2vw,24px);letter-spacing:.15em;margin-top:22px;padding:0 24px}
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px;margin-top:44px}.why>div{padding-top:26px;border-top:1px solid #bec9c7}.why h3{font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.7;margin-bottom:16px}.why p{font-size:15px;color:var(--muted)}
 .maker{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;background:#102a35;color:#e0e7e9;margin-top:72px;scroll-margin-top:32px}.maker-visual{position:relative;height:100%;min-height:420px;overflow:hidden}.maker-visual img{height:100%;width:100%;object-fit:cover;position:absolute;inset:0}.maker-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#102a3566,transparent)}.maker-visual span{position:absolute;z-index:1;bottom:24px;left:28px;color:#fff;font:italic 34px/1.2 var(--display)}
@@ -219,3 +219,8 @@ details{border-top:1px solid var(--line);padding:22px 0}details:last-child{borde
   .atelier-home .menu-btn{width:40px;height:40px;padding:0 10px}
   .atelier-home .nav:not(.is-open) .cta{padding:10px 12px}
 }
+
+/* 「できること」の価格が本文の文字サイズ指定に負けて小さくなっていたのを戻す */
+.atelier-home .svc .price{font-size:26px}
+@media(max-width:800px){.atelier-home .svc .price{font-size:22px}}
+@media(max-width:600px){.atelier-home .svc .price{font-size:27px}}

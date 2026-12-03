@@ -49,6 +49,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   font:500 clamp(2.1rem,5.7vw,4.15rem)/1.4 var(--atelier-serif);
   letter-spacing:.05em;
 }
+/* 見出しが「小さ／なお店」のように単語の途中で折り返さないように（対応ブラウザのみ） */
+.journal-head h1, .article-head h1, .editorial-page .page-head h1 { word-break:auto-phrase; text-wrap:balance; }
 .journal-head h1 { margin-block:12px 22px; }
 .journal-head p:last-child { color:#e2e9ea; max-width:35rem; }
 .journal-index { padding-block:clamp(46px,7vw,86px) 0; }
