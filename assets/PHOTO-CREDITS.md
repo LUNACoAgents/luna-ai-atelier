@@ -137,6 +137,8 @@ Edit this original photorealistic Japanese restaurant website hero photo. The fo
 ## Re・ベールの制作事例
 [Re・ベール公式サイト](https://www.reveil-niigata.com/)のトップで最初に表示される住宅外観写真を、掲載許可を得て制作事例カードに使用しています。
 
+`reveil-site.jpg` は、2026-12-03 に撮影した Re・ベール公式サイト（パソコン表示とスマホ表示）のスクリーンショットを並べた画像です。制作事例カードに使っています。
+
 ## 制作風景1（2026-12-03）
 
 `atelier-hero-studio-daylight.jpg` と `atelier-hero-studio-daylight-mobile.jpg` は、利用者が選んだImageGenの制作風景1を画面幅ごとに書き出した画像です。
