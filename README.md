@@ -15,3 +15,6 @@
 - 公開先は `https://atelier.lunaaiagents.com/`（`CNAME` ファイルで指定）。
 - DNS（Cloudflare）に `atelier` → `lunacoagents.github.io` の CNAME レコード（プロキシはオフ＝DNSのみ）を入れてから、この設定を main に入れます。
 - 旧URL `https://lunacoagents.github.io/luna-ai-atelier/` は GitHub が新しいドメインへ自動で転送します。
+
+## 更新のメモ
+- トップの「よくある質問」（`#faq`）を書き換えたら、`index.html` の `<head>` にある FAQPage の構造化データ（`application/ld+json`）も同じ文章に合わせて更新します。
