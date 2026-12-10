@@ -225,8 +225,5 @@ details{border-top:1px solid var(--line);padding:22px 0}details:last-child{borde
 @media(max-width:800px){.atelier-home .svc .price{font-size:22px}}
 @media(max-width:600px){.atelier-home .svc .price{font-size:27px}}
 
-/* つくる人の名前 */
-.atelier-home .maker .maker-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:-4px 0 26px;padding-bottom:22px;border-bottom:1px solid #ffffff26}
-.atelier-home .maker .maker-name b{font:500 26px/1.4 var(--serif);letter-spacing:.12em;color:#fff}
-.atelier-home .maker .maker-name .maker-kana{font-size:13px;letter-spacing:.14em;color:#c9d4d8}
-.atelier-home .maker .maker-name .maker-role{flex-basis:100%;font-size:13px;letter-spacing:.12em;color:#d8b57c}
+/* つくる人の名前（文章の最後に添える署名） */
+.atelier-home .maker .maker-sign{margin-top:24px;font-size:13px;letter-spacing:.1em;color:#c9d4d8;text-align:right}
