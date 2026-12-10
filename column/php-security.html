@@ -21,8 +21,9 @@
 <script type="application/ld+json">
 [{"@context": "https://schema.org", "@type": "Article", "headline": "「PHP問題」とは？静的サイトが改ざんされにくい理由", "description": "「PHP問題」と呼ばれるホームページの改ざんトラブルの正体と、LUNA AI ATELIERがサーバー側で動く部品を持たない静的サイトを基本にしている理由を解説します。", "datePublished": "2026-11-21", "dateModified": "2026-11-21", "author": {"@type": "Organization", "name": "LUNA AI ATELIER", "url": "https://atelier.lunaaiagents.com/"}, "publisher": {"@type": "Organization", "name": "LUNA AI ATELIER"}, "mainEntityOfPage": "https://atelier.lunaaiagents.com/column/php-security.html"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://atelier.lunaaiagents.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://atelier.lunaaiagents.com/column/"}, {"@type": "ListItem", "position": 3, "name": "「PHP問題」とは？静的サイトが改ざんされにくい理由", "item": "https://atelier.lunaaiagents.com/column/php-security.html"}]}]
 </script>
-<link rel="stylesheet" href="../assets/atelier.css?v=20261203">
+<link rel="stylesheet" href="../assets/atelier.css?v=20261210">
 <script src="../assets/nav.js?v=20261203" defer></script>
+<script src="../assets/share.js?v=20261210" defer></script>
 </head>
 <body class="editorial-page">
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -52,8 +53,9 @@
   <article class="article">
   <div class="narrow">
     <div class="summary"><b>この記事のポイント</b><ul><li>PHPそのものが悪いわけではない。問題は「古いまま放置」「部品の欠陥」「更新されないサイト」が重なること</li><li>動く部品が多いほど、守り続ける手間と侵入の入口が増える</li><li>静的サイトは部品そのものを持たないので、この種類のリスクを最初からなくせる</li></ul></div>
+<nav class="toc" aria-labelledby="toc-title"><p id="toc-title">目次</p><ol><li><a href="#s1">そもそも「PHP問題」とは？</a></li><li><a href="#s2">なぜ「動く部品が多い」と危ないの？</a></li><li><a href="#s3">静的サイトだと何が違う？</a></li><li><a href="#s4">予約や通販が必要なときは？</a></li><li><a href="#s5">WordPressはダメなの？</a></li></ol></nav>
 
-<h2>そもそも「PHP問題」とは？</h2>
+<h2 id="s1">そもそも「PHP問題」とは？</h2>
 <p>PHPは、ホームページを動かすためによく使われるプログラム言語で、それ自体が悪いものではありません。世界中の多くのサイトがPHPで問題なく動いています。いわゆる「PHP問題」と呼ばれるのは、次のような状態が重なったときに起きるトラブルのことです。</p>
 <div class="card"><ul>
 <li><b>古いバージョンのまま放置</b>：サポートが終わった古いPHPには、セキュリティの穴が見つかっても修正が届きません。</li>
@@ -61,11 +63,11 @@
 <li><b>更新されないサイト</b>：作ったきり何年も触っていないサイトほど、古い部品が残りやすく、狙われやすくなります。</li>
 </ul></div>
 
-<h2>なぜ「動く部品が多い」と危ないの？</h2>
+<h2 id="s2">なぜ「動く部品が多い」と危ないの？</h2>
 <p>サーバーの上でプログラムが動くサイトは、できることが多い反面、「守らなければいけない入口」も増えます。本体、追加した部品、データベース、サーバーのソフト。それぞれを最新に保ち続ける必要があり、どれか1つでも古いままだと、そこが入口になります。</p>
 <div class="point">ポイント：問題は「PHPかどうか」ではなく、「動く部品が多いほど、守り続ける手間と入口が増える」ことです。</div>
 
-<h2>静的サイトだと何が違う？</h2>
+<h2 id="s3">静的サイトだと何が違う？</h2>
 <p>静的サイトは、あらかじめ完成したページ（HTML）をそのまま表示するだけの作りです。サーバー側で動くプログラムやデータベースを持たないため、上のようなタイプの侵入口がそもそもありません。</p>
 <ul>
 <li>部品の更新作業が要らないので、保守の手間と費用が小さい</li>
@@ -74,12 +76,28 @@
 <li>表示が速い（スマホでの見やすさは検索の評価にも関わります）</li>
 </ul>
 
-<h2>予約や通販が必要なときは？</h2>
+<h2 id="s4">予約や通販が必要なときは？</h2>
 <p>サイト本体は静的なまま、機能は専門サービスと組み合わせます。予約は予約サービス（Airリザーブ、RESERVA、STORES予約など）、通販はBASE・STORES・Shopifyなどの部品を埋め込みます。お金や個人情報を扱う部分は、それを専門に守っている会社の仕組みに任せる、という考え方です。</p>
 
-<h2>WordPressはダメなの？</h2>
+<h2 id="s5">WordPressはダメなの？</h2>
 <p>いいえ。お店の方がご自身で毎日のように記事を更新したい場合など、WordPressが向いているケースもあります。その場合は、部品を最小限にして、更新を続けられる体制を一緒に考えることが大切です。LUNA AI ATELIERでは、小さなお店の多くにとって手間と費用のバランスがいい静的サイトを基本にしています。</p>
 
+<div class="share" aria-label="この記事をシェア">
+  <p>この記事をシェア</p>
+  <a class="share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fatelier.lunaaiagents.com%2Fcolumn%2Fphp-security.html" target="_blank" rel="noopener">LINEで送る</a>
+  <a class="share-x" href="https://x.com/intent/tweet?url=https%3A%2F%2Fatelier.lunaaiagents.com%2Fcolumn%2Fphp-security.html&amp;text=%E3%80%8CPHP%E5%95%8F%E9%A1%8C%E3%80%8D%E3%81%A8%E3%81%AF%EF%BC%9F%E9%9D%99%E7%9A%84%E3%82%B5%E3%82%A4%E3%83%88%E3%81%8C%E6%94%B9%E3%81%96%E3%82%93%E3%81%95%E3%82%8C%E3%81%AB%E3%81%8F%E3%81%84%E7%90%86%E7%94%B1%EF%BD%9CLUNA%20AI%20ATELIER" target="_blank" rel="noopener">Xでポスト</a>
+  <button class="share-copy" type="button" data-url="https://atelier.lunaaiagents.com/column/php-security.html" hidden>リンクをコピー</button>
+  <span class="share-status" role="status"></span>
+</div>
+<aside class="author-box" aria-labelledby="author-title">
+  <img src="../assets/img/investclub-moon.svg" alt="" width="52" height="52">
+  <div>
+    <p class="author-label" id="author-title">この記事を書いた人</p>
+    <p class="author-name">LUNA AI ATELIER 代表</p>
+    <p>企業コンサルタントとして20年、経営・会計の実務に携わってきました。その経験をいかして、さいたま市・大宮周辺の小さなお店のホームページ・リール動画・チラシをつくっています。</p>
+    <a class="author-more" href="../#maker">つくる人について</a>
+  </div>
+</aside>
 <div class="cta-box">
   <h2>うちの場合はどうなる？を、無料でお答えします</h2>
   <p>今のサイトやGoogleマップの状態を見て、何から手をつけるといいかをお伝えします。</p>
