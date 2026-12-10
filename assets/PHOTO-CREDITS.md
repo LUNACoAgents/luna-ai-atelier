@@ -172,3 +172,7 @@ Photograph a generous but realistic single lunch set on a warm oak two-person ta
 Natural working portrait of a middle aged Japanese chef with dark hair in a plain indigo cotton apron in a compact independent Japanese lunch kitchen. On the right, at a clean light-oak pass, the chef quietly places a single cooked seasonal vegetable with one pair of silver chef's plating tweezers onto a dark handmade plate with a small fillet of char-grilled river fish and summer vegetables. Capture one well defined real hand holding the utensil, the left hand resting naturally near the edge, side profile focused down, no theatrical gestures. Window supplies summer daylight, pared-back small kitchen with plain prep containers softly visible, professionally clean. The food, action, and feeling of care are visible together. Detailed textures and candid natural stance.
 
 </details>
+
+## 花屋のトップ写真（2026-12-11）
+
+- `assets/img/gallery/gallery-flowers-gift.jpg` はAtelierの花屋スライド用。ImageGenで生成した「花屋4」をもとに、アイボリーと淡いピンクの包み紙、小さなリボンで花束を包んだ写真。
