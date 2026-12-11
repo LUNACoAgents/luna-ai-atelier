@@ -226,4 +226,4 @@ details{border-top:1px solid var(--line);padding:22px 0}details:last-child{borde
 @media(max-width:600px){.atelier-home .svc .price{font-size:27px}}
 
 /* つくる人の名前（文章の最後に添える署名） */
-.atelier-home .maker .maker-sign{margin-top:24px;font-size:13px;letter-spacing:.1em;color:#c9d4d8;text-align:right}
+.atelier-home .maker .maker-sign{margin-top:24px;font-size:13px;letter-spacing:.1em;color:#c9d4d8;text-align:right;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 1.2em}.maker-sign span{white-space:nowrap}.keep{display:inline-block}
