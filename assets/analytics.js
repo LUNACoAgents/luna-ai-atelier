@@ -2,7 +2,7 @@
 // GA_ID が空のあいだは何もしません。測定ID（G-から始まる）を入れると計測が始まります。
 (function () {
   'use strict';
-  var GA_ID = '';
+  var GA_ID = 'G-849T5JBVHF';
   if (!GA_ID || /^(localhost|127\.)/.test(location.hostname)) return;
 
   window.dataLayer = window.dataLayer || [];
