@@ -42,6 +42,8 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 保存できなくても動かす */ } }
+  // アクセス解析が有効なときだけ、サンプルの操作を「sample_」つきで記録（売上には数えない）
+  function track(name, p, qty) { if (window.lunaTrack) window.lunaTrack('sample_' + name, p ? { item_id: p.id, item_name: p.name, value: p.price * (qty || 1), currency: 'JPY' } : {}); }
   function img(p, big) { return IMG + p.id + (big ? '.jpg' : '-s.jpg'); }
 
   var state = { cat: 'all', price: 'all', sort: 'rec', q: '', favOnly: false };
@@ -173,6 +175,7 @@
       '</div>' +
       (rel.length ? '<section class="related"><h3>こちらもおすすめ</h3><div class="related-row">' + rel.map(function (x) { return card(x, true); }).join('') + '</div></section>' : '');
     pd.dataset.id = id;
+    if (!keepScroll) track('view_item', p);
     if (!pd.open) pd.showModal();
     if (!keepScroll) pd.scrollTop = 0;
     if (location.hash !== '#item-' + id) history.replaceState(null, '', '#item-' + id);
@@ -199,6 +202,7 @@
     if (f.length) opts.length = f.length.value;
     if (f.engrave && f.engrave.value.trim()) opts.engrave = f.engrave.value.trim();
     addToCart(p.id, opts, Number(f.qty.value) || 1);
+    track('add_to_cart', p, Number(f.qty.value) || 1);
     pd.close();
     toast('カートに入れました', true);
   });
@@ -285,6 +289,7 @@
     fillDates($('[data-dates]', co));
     goStep(1);
     co.showModal();
+    track('begin_checkout');
   }
   co.addEventListener('click', function (e) {
     var t = e.target.closest('button'); if (!t) return;
@@ -304,6 +309,7 @@
     var no = 'SAMPLE-' + Math.random().toString(36).slice(2, 8).toUpperCase();
     $('[data-order-no]', co).textContent = no;
     form.hidden = true; $('.steps', co).hidden = true; $('[data-done]', co).hidden = false;
+    track('purchase');
     form.reset();
     cart = []; save('sumiishi-cart', cart); updateCounts();
     gift = { on: false, msg: '' }; save('sumiishi-gift', gift);
@@ -369,6 +375,64 @@
   $('[data-sort]').addEventListener('change', function (e) { state.sort = e.target.value; render(); });
   $('#q').addEventListener('input', function (e) { state.q = e.target.value.trim(); render(); });
   $('.search-row').addEventListener('submit', function (e) { e.preventDefault(); document.getElementById('shop').scrollIntoView({ behavior: 'smooth' }); });
+
+  // ---------- 季節の特集（日付で自動的に切り替え） ----------
+  function season(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    if ((m === 11) || (m === 12 && day <= 25)) return { eyebrow: 'CHRISTMAS GIFT', nav: 'クリスマス', title: 'クリスマスに贈る、ひと粒の光', lead: '「何を贈ればいいか迷う」という方へ。ご予算から、スタッフがおすすめを選びました。ラッピングとメッセージカードは無料です。', deadline: m === 12 && day > 20 ? 'クリスマス当日のお届けは終了しました。店頭受け取りなら、24日まで当日お渡しできます。' : '在庫品は12月20日までのご注文で、24日までにお届けします。' };
+    if (m === 12 || m === 1) return { eyebrow: 'NEW YEAR', nav: 'ギフト', title: '新しい年に、自分へのご褒美を', lead: '一年がんばった自分へ。毎日つけられるジュエリーを、ご予算から選べます。' };
+    if (m === 2 || (m === 3 && day <= 14)) return { eyebrow: 'WHITE DAY', nav: 'ホワイトデー', title: 'ホワイトデーのお返しに', lead: '気持ちがきちんと伝わる贈りものを、ご予算から選べます。ラッピングとメッセージカードは無料です。', deadline: '在庫品は3月10日までのご注文で、14日までにお届けします。' };
+    return { eyebrow: 'GIFT', nav: 'ギフト', title: '大切な人への贈りもの', lead: '誕生日や記念日に。ご予算から、贈りものにぴったりのジュエリーを選べます。ラッピングとメッセージカードは無料です。' };
+  }
+  (function () {
+    var s = season(new Date());
+    $('[data-season-eyebrow]').textContent = s.eyebrow;
+    $('[data-season-title]').textContent = s.title;
+    $('[data-season-lead]').textContent = s.lead;
+    $('[data-season-nav]').textContent = s.nav;
+    var dl = $('[data-season-deadline]');
+    if (s.deadline) { dl.textContent = s.deadline; dl.hidden = false; }
+  })();
+  function renderGift(range) {
+    var a = range.split('-').map(Number);
+    var picks = P.filter(function (p) { return p.cat !== 'bridal' && p.price >= a[0] && p.price < a[1]; })
+      .sort(function (x, y) { return x.price - y.price; });
+    $('[data-gift-picks]').innerHTML = picks.length ? picks.map(function (p) { return card(p, true); }).join('') : '<p class="muted">このご予算の商品は準備中です。</p>';
+    $$('[data-budget]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.budget === range)); });
+  }
+  renderGift('80000-120000');
+
+  // ---------- 誕生石 ----------
+  var BIRTH = [
+    ['ガーネット', '実り・友愛', '深い赤', []],
+    ['アメシスト', '誠実・心の平和', '澄んだ紫', []],
+    ['アクアマリン', '聡明・幸福', '海のような水色', []],
+    ['ダイヤモンド', '永遠の絆', '無色の輝き', ['r1', 'n1', 'e1', 'n2']],
+    ['エメラルド', '幸運・希望', '鮮やかな緑', ['n4']],
+    ['真珠・ムーンストーン', '健康・長寿／愛の予感', '白い照りと青い光', ['n3', 'r6', 'e2', 'n6']],
+    ['ルビー', '情熱・勇気', '燃えるような赤', ['r4']],
+    ['ペリドット', '夫婦の幸福', '明るい黄緑', []],
+    ['サファイア', '誠実・慈愛', '深い青', ['r3', 'e4']],
+    ['オパール・トルマリン', '希望・忍耐', '虹色の遊色', []],
+    ['トパーズ・シトリン', '友情・希望', '蜂蜜のような黄色', []],
+    ['タンザナイト', '誇り高き人', '青紫', ['e6']]
+  ];
+  $('[data-months]').innerHTML = BIRTH.map(function (b, i) { return '<button type="button" data-month="' + i + '" aria-pressed="false">' + (i + 1) + '月</button>'; }).join('');
+  function renderBirth(i) {
+    var b = BIRTH[i];
+    $$('[data-month]').forEach(function (x) { x.setAttribute('aria-pressed', String(Number(x.dataset.month) === i)); });
+    var row = $('[data-months]'), on = $('[data-month="' + i + '"]');
+    row.scrollLeft = on.offsetLeft - row.clientWidth / 2 + on.clientWidth / 2;
+    $('[data-birth]').innerHTML = '<div class="birth-info"><p class="birth-m">' + (i + 1) + '月の誕生石</p><h3>' + b[0] + '</h3><dl><div><dt>石言葉</dt><dd>' + b[1] + '</dd></div><div><dt>色</dt><dd>' + b[2] + '</dd></div></dl>' +
+      (b[3].length ? '<p class="muted">' + b[3].length + '点の商品があります。</p>' : '<p class="muted">いまオンラインでの取り扱いはありません。店頭で石を選んで、リング・ネックレス・ピアスにお仕立てできます（約4〜6週間）。</p><button class="btn btn-dark" type="button" data-open-reserve>オーダーの相談を予約する</button>') + '</div>' +
+      (b[3].length ? '<div class="gift-row">' + b[3].map(function (id) { return card(byId[id], true); }).join('') + '</div>' : '');
+  }
+  renderBirth(new Date().getMonth());
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-budget], [data-month]');
+    if (!t) return;
+    if (t.dataset.budget) renderGift(t.dataset.budget); else renderBirth(Number(t.dataset.month));
+  });
 
   // ---------- はじめに ----------
   render(); updateCounts(); renderRecent();

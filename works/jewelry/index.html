@@ -19,8 +19,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="../../assets/img/jewelry/hero.jpg" media="(min-width: 761px)">
   <link rel="preload" as="image" href="../../assets/img/jewelry/hero-mobile.jpg" media="(max-width: 760px)">
-  <link rel="stylesheet" href="../../assets/jewelry-shop.css?v=20261211">
-  <script src="../../assets/jewelry-shop.js?v=20261211" defer></script>
+  <link rel="stylesheet" href="../../assets/jewelry-shop.css?v=20261211b">
+  <script src="../../assets/analytics.js?v=20261211" defer></script>
+  <script src="../../assets/jewelry-shop.js?v=20261211b" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
@@ -37,7 +38,8 @@
         <a href="#shop" data-go-cat="necklace">ネックレス</a>
         <a href="#shop" data-go-cat="earring">ピアス</a>
         <a href="#shop" data-go-cat="bridal">ブライダル</a>
-        <a href="#guide">ご利用ガイド</a>
+        <a href="#gift" data-season-nav>ギフト</a>
+        <a href="#birthstone">誕生石</a>
       </nav>
       <div class="head-tools">
         <button class="tool" type="button" data-open-search aria-label="商品を検索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
@@ -84,6 +86,32 @@
         <a class="cat-card" href="#shop" data-go-cat="earring"><img src="../../assets/img/jewelry/e1-s.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><span>ピアス<small>6 items</small></span></a>
         <a class="cat-card" href="#shop" data-go-cat="bridal"><img src="../../assets/img/jewelry/b2-s.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><span>ブライダル<small>6 items</small></span></a>
       </div>
+    </section>
+
+    <section class="gift-feature" id="gift" aria-labelledby="gift-title">
+      <div class="shell">
+        <div class="gift-head">
+          <div>
+            <p class="eyebrow" data-season-eyebrow>GIFT</p>
+            <h2 id="gift-title" data-season-title>大切な人への贈りもの</h2>
+            <p data-season-lead>ご予算から、贈りものにぴったりのジュエリーを選べます。ラッピングとメッセージカードは無料です。</p>
+          </div>
+          <p class="gift-deadline" data-season-deadline hidden></p>
+        </div>
+        <div class="budget-tabs" role="group" aria-label="ご予算で選ぶ">
+          <button type="button" data-budget="0-80000" aria-pressed="false">〜8万円</button>
+          <button type="button" data-budget="80000-120000" aria-pressed="true">8万〜12万円</button>
+          <button type="button" data-budget="120000-200000" aria-pressed="false">12万〜20万円</button>
+          <button type="button" data-budget="200000-9999999" aria-pressed="false">20万円以上</button>
+        </div>
+        <div class="gift-row" data-gift-picks></div>
+      </div>
+    </section>
+
+    <section class="birth shell" id="birthstone" aria-labelledby="birth-title">
+      <h2 class="sec-title" id="birth-title"><span>BIRTHSTONE</span>誕生石から探す</h2>
+      <div class="months" role="group" aria-label="生まれた月を選ぶ" data-months></div>
+      <div class="birth-card" data-birth aria-live="polite"></div>
     </section>
 
     <section class="shop shell" id="shop" aria-labelledby="shop-title">
