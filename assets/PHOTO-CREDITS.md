@@ -176,3 +176,12 @@ Natural working portrait of a middle aged Japanese chef with dark hair in a plai
 ## 花屋のトップ写真（2026-12-11）
 
 - `assets/img/gallery/gallery-flowers-gift.jpg` はAtelierの花屋スライド用。ImageGenで生成した「花屋4」をもとに、アイボリーと淡いピンクの包み紙、小さなリボンで花束を包んだ写真。
+
+## 澄石ジュエリー（ネット注文サンプル）の写真（2026-12-11）
+
+以下はAI画像生成（ElevenLabs の Seedream 4.5）で作った制作サンプル用の素材です。実在の商品・ブランドではありません。
+
+- `assets/img/jewelry/` 内の商品写真24点（`r1`〜`r6`、`n1`〜`n6`、`e1`〜`e6`、`b1`〜`b6`）、`hero.jpg`、`hero-mobile.jpg`、`craft.jpg`
+- `assets/img/gallery/gallery-jewelry-fine.jpg`、`gallery-jewelry-fine-tile.jpg`
+- `assets/img/portfolio/jewel-shop.jpg`
+- `assets/img/ogp/jewelry.jpg`
