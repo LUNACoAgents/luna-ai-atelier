@@ -1,126 +1,303 @@
 <!doctype html>
-<html lang="ja" data-theme="jewelry">
+<html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="description" content="澄石ジュエリー。LUNA AI ATELIERの宝石・ジュエリー向けホームページ制作サンプルです。">
+  <meta name="description" content="澄石ジュエリー。LUNA AI ATELIERの、ネットで注文できる宝石・ジュエリー店の制作サンプルです。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LUNA AI ATELIER">
   <meta property="og:title" content="澄石ジュエリー｜制作サンプル｜LUNA AI ATELIER">
-  <meta property="og:description" content="澄石ジュエリー。LUNA AI ATELIERの宝石・ジュエリー向けホームページ制作サンプルです。">
+  <meta property="og:description" content="ネットで注文できる宝石・ジュエリー店の制作サンプルです。">
   <meta property="og:url" content="https://atelier.lunaaiagents.com/works/jewelry/">
-  <meta property="og:image" content="https://atelier.lunaaiagents.com/assets/img/ogp/jewelry.jpg">
+  <meta property="og:image" content="https://atelier.lunaaiagents.com/assets/img/ogp/jewelry.jpg?v=20261211">
   <meta name="twitter:card" content="summary_large_image">
   <title>澄石ジュエリー｜制作サンプル｜LUNA AI ATELIER</title>
   <link rel="icon" type="image/svg+xml" href="../../assets/img/investclub-moon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/samples.css?v=20261127">
-  <script src="../../assets/samples.js?v=20261127" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="../../assets/img/jewelry/hero.jpg" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="../../assets/img/jewelry/hero-mobile.jpg" media="(max-width: 760px)">
+  <link rel="stylesheet" href="../../assets/jewelry-shop.css?v=20261211">
+  <script src="../../assets/jewelry-shop.js?v=20261211" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
   <div class="sample-note">
-    <div class="shell"><span>制作サンプル／架空の店舗</span><a href="../../#works">制作事例一覧に戻る</a></div>
+    <div class="shell"><span>制作サンプル／架空の店舗です。実際の注文・決済は行われません。</span><a href="../../#works">制作事例一覧に戻る</a></div>
   </div>
-  <header class="demo-nav">
-    <div class="shell">
-      <a class="demo-brand" href="#main">澄石ジュエリー</a>
-      <nav aria-label="サンプル内のメニュー">
-        <a href="#collection">コレクション</a>
-        <a href="#guide">来店相談の流れ</a>
-        <a class="nav-cta" href="#contact">来店・お直しのご相談</a>
+  <p class="announce"><span>全国送料無料</span><span>ギフトラッピング無料</span><span>鑑別書・保証書つき</span></p>
+
+  <header class="site-head">
+    <div class="shell head-row">
+      <a class="brand" href="#main" aria-label="澄石ジュエリー トップ"><span class="brand-ja">澄石ジュエリー</span><span class="brand-en">SUMIISHI JEWELRY</span></a>
+      <nav class="cat-nav" aria-label="商品カテゴリ">
+        <a href="#shop" data-go-cat="ring">リング</a>
+        <a href="#shop" data-go-cat="necklace">ネックレス</a>
+        <a href="#shop" data-go-cat="earring">ピアス</a>
+        <a href="#shop" data-go-cat="bridal">ブライダル</a>
+        <a href="#guide">ご利用ガイド</a>
       </nav>
+      <div class="head-tools">
+        <button class="tool" type="button" data-open-search aria-label="商品を検索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+        <button class="tool" type="button" data-fav-only aria-pressed="false" aria-label="お気に入りだけを表示"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg><span class="count" data-fav-count hidden>0</span></button>
+        <button class="tool" type="button" data-open-cart aria-label="カートを見る（0点）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="count" data-cart-count hidden>0</span></button>
+      </div>
     </div>
+    <form class="search-row shell" role="search" hidden>
+      <label class="sr" for="q">商品を検索</label>
+      <input id="q" type="search" placeholder="例：ダイヤモンド、パール、プラチナ" autocomplete="off">
+      <button type="button" data-close-search>閉じる</button>
+    </form>
   </header>
+
   <main id="main">
-    <section class="demo-hero">
-      <div class="hero-photo"><img src="../../assets/img/portfolio/jewel-hero.jpg" alt="" fetchpriority="high" decoding="async"></div>
-      <div class="shell">
-        <div class="hero-content">
-          <p class="eyebrow">宝石とジュエリーのアトリエ</p>
-          <h1>光を選ぶ。<br>日々にまとう。</h1>
-          <p class="hero-description">肌になじむ金属の色、光で表情が変わる石。店頭で比べながら、これから長く使いたい一本を見つけられます。</p>
-          <div class="demo-actions">
-            <a class="demo-button" href="#collection">コレクションを見る</a>
-            <a class="demo-button outline" href="#contact">来店・お直しのご相談</a>
-          </div>
+    <section class="hero">
+      <picture class="hero-ph">
+        <source media="(max-width: 760px)" srcset="../../assets/img/jewelry/hero-mobile.jpg" width="900" height="1125">
+        <img src="../../assets/img/jewelry/hero.jpg" alt="大理石の台に置かれたプラチナのダイヤモンドリング、ゴールドのエタニティリングと一粒ダイヤのネックレス" width="2400" height="1350" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="shell hero-copy">
+        <p class="eyebrow">FINE JEWELRY ATELIER</p>
+        <h1>光を選ぶ。<br>日々にまとう。</h1>
+        <p class="lead">一粒ダイヤから婚約指輪まで。職人が一点ずつ仕上げたジュエリーを、ご自宅から選んで注文できます。</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#shop">コレクションを見る</a>
+          <a class="btn btn-line" href="#shop" data-go-cat="bridal">ブライダルを見る</a>
         </div>
       </div>
     </section>
-    <div class="quick-facts"><ul class="shell">
-      <li><b>商品</b>リング・ネックレス</li>
-      <li><b>相談</b>サイズ・リフォーム</li>
-      <li><b>試着</b>店頭で予約制</li>
-    </ul></div>
-    <section class="demo-section shell" id="collection" data-filter-group>
-      <div class="section-heading" data-enter><h2>コレクション</h2><p>リング、ネックレス、ペアリングから、素材や仕上がりの違いをご覧ください。</p></div>
-      <div class="filters" role="group" aria-label="コレクションの絞り込み" hidden>
-        <button type="button" data-filter="all" aria-pressed="true">すべて</button>
-        <button type="button" data-filter="ring" aria-pressed="false">リング</button>
-        <button type="button" data-filter="necklace" aria-pressed="false">ネックレス</button>
-        <button type="button" data-filter="pair" aria-pressed="false">ペアリング</button>
-      </div>
-      <div class="feature-grid">
-        <article class="feature" data-category="ring" data-enter>
-          <figure><img src="../../assets/img/portfolio/jewel-ring.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <div class="feature-copy">
-            <span class="category">リング</span><h3>石座の低いゴールドリング</h3>
-            <p>石を低く留め、日常の装いになじむ高さに仕上げたリング。</p><span class="detail">店頭で試着</span>
-          </div>
-        </article>
-        <article class="feature" data-category="necklace" data-enter>
-          <figure><img src="../../assets/img/portfolio/jewel-necklace.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <div class="feature-copy">
-            <span class="category">ネックレス</span><h3>細いチェーンのネックレス</h3>
-            <p>首元で光を受けるチェーン。長さ違いを店頭で比べられます。</p><span class="detail">チェーン長の相談可</span>
-          </div>
-        </article>
-        <article class="feature" data-category="pair" data-enter>
-          <figure><img src="../../assets/img/portfolio/jewel-pair.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <div class="feature-copy">
-            <span class="category">ペアリング</span><h3>ふたりで選ぶペアリング</h3>
-            <p>幅や質感をそろえるほか、それぞれの好みで仕上げを選べます。</p><span class="detail">サイズ・刻印の相談可</span>
-          </div>
-        </article>
+
+    <ul class="trust shell" aria-label="お買いもののお約束">
+      <li><b>送料無料</b><span>全国どこでも、追跡つきで丁寧にお届け</span></li>
+      <li><b>30日間の返品</b><span>未使用ならお届けから30日以内は返品OK</span></li>
+      <li><b>サイズ直し1回無料</b><span>リングはお届け後のサイズ直しが1回無料</span></li>
+      <li><b>鑑別書・保証書</b><span>天然石には鑑別書、ダイヤには鑑定書つき</span></li>
+    </ul>
+
+    <section class="cats shell" aria-labelledby="cats-title">
+      <h2 class="sec-title" id="cats-title"><span>CATEGORY</span>カテゴリから探す</h2>
+      <div class="cat-grid">
+        <a class="cat-card" href="#shop" data-go-cat="ring"><img src="../../assets/img/jewelry/r1-s.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><span>リング<small>6 items</small></span></a>
+        <a class="cat-card" href="#shop" data-go-cat="necklace"><img src="../../assets/img/jewelry/n1-s.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><span>ネックレス<small>6 items</small></span></a>
+        <a class="cat-card" href="#shop" data-go-cat="earring"><img src="../../assets/img/jewelry/e1-s.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><span>ピアス<small>6 items</small></span></a>
+        <a class="cat-card" href="#shop" data-go-cat="bridal"><img src="../../assets/img/jewelry/b2-s.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><span>ブライダル<small>6 items</small></span></a>
       </div>
     </section>
-    <section class="demo-section split-section">
-      <div class="shell split">
-        <figure data-enter><img src="../../assets/img/portfolio/jewel-ring.jpg" alt="" loading="lazy" decoding="async"></figure>
-        <div data-enter><h2>受け継いだ石を、今の装いに。</h2><p>手元にある宝石やリングをお持ち込みください。石の状態を見ながら、留め直しやリフォームの形を一緒に考えます。</p></div>
+
+    <section class="shop shell" id="shop" aria-labelledby="shop-title">
+      <h2 class="sec-title" id="shop-title"><span>COLLECTION</span>コレクション</h2>
+      <div class="toolbar">
+        <div class="tabs" role="group" aria-label="カテゴリで絞り込む">
+          <button type="button" data-cat="all" aria-pressed="true">すべて</button>
+          <button type="button" data-cat="ring" aria-pressed="false">リング</button>
+          <button type="button" data-cat="necklace" aria-pressed="false">ネックレス</button>
+          <button type="button" data-cat="earring" aria-pressed="false">ピアス</button>
+          <button type="button" data-cat="bridal" aria-pressed="false">ブライダル</button>
+        </div>
+        <div class="toolbar-right">
+          <label class="select"><span class="sr">価格帯</span>
+            <select data-price>
+              <option value="all">すべての価格</option>
+              <option value="0-100000">10万円未満</option>
+              <option value="100000-200000">10万〜20万円</option>
+              <option value="200000-300000">20万〜30万円</option>
+              <option value="300000-9999999">30万円以上</option>
+            </select>
+          </label>
+          <label class="select"><span class="sr">並び替え</span>
+            <select data-sort>
+              <option value="rec">おすすめ順</option>
+              <option value="new">新着順</option>
+              <option value="low">価格の安い順</option>
+              <option value="high">価格の高い順</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <p class="result" role="status" data-result></p>
+      <div class="grid" data-grid></div>
+      <noscript><p class="noscript">商品一覧の表示にはJavaScriptを有効にしてください。</p></noscript>
+    </section>
+
+    <section class="recent shell" data-recent-wrap hidden aria-labelledby="recent-title">
+      <h2 class="sec-title small" id="recent-title"><span>RECENTLY VIEWED</span>最近チェックした商品</h2>
+      <div class="recent-row" data-recent></div>
+    </section>
+
+    <section class="bridal-band" aria-labelledby="bridal-title">
+      <div class="shell bridal-inner">
+        <figure><img src="../../assets/img/jewelry/b1.jpg" alt="プラチナの婚約指輪" width="900" height="900" loading="lazy" decoding="async"></figure>
+        <div>
+          <p class="eyebrow">BRIDAL</p>
+          <h2 id="bridal-title">婚約指輪・結婚指輪は、<br>試着してから決められます。</h2>
+          <p>ネットで気になるデザインを選んで、店頭で試着。サイズ・刻印・石の大きさまで、その場でご相談いただけます。来店予約はネットから24時間受付。</p>
+          <ul class="checks"><li>刻印無料（12文字まで）</li><li>サイズ直し 何度でも無料</li><li>ダイヤモンドは鑑定書つき</li></ul>
+          <div class="hero-actions"><button class="btn btn-gold" type="button" data-open-reserve>来店を予約する</button><a class="btn btn-line" href="#shop" data-go-cat="bridal">ブライダルを見る</a></div>
+        </div>
       </div>
     </section>
-    <section class="demo-section tinted" id="guide">
+
+    <section class="craft shell" aria-labelledby="craft-title">
+      <figure><img src="../../assets/img/jewelry/craft.jpg" alt="工房の作業台。リング台に固定したゴールドのリングと、留める前のダイヤモンド" width="1400" height="1050" loading="lazy" decoding="async"></figure>
+      <div>
+        <p class="eyebrow">ATELIER</p>
+        <h2 id="craft-title">受け継いだ石を、<br>今の装いに。</h2>
+        <p>お手持ちの宝石やリングを、今のデザインに作り替えるリフォームも承ります。石の状態を確かめてから、お見積りと完成イメージをお伝えします。</p>
+        <dl class="mini-dl"><div><dt>お見積り</dt><dd>無料（店頭・郵送どちらも可）</dd></div><div><dt>期間</dt><dd>約4〜6週間</dd></div><div><dt>料金の目安</dt><dd>55,000円〜（地金代別）</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="guide shell" id="guide" aria-labelledby="guide-title">
+      <h2 class="sec-title" id="guide-title"><span>SHOPPING GUIDE</span>ご利用ガイド</h2>
+      <div class="guide-grid">
+        <article><h3>お支払い方法</h3><p>クレジットカード（VISA・Mastercard・JCB・AMEX・Diners）、Amazon Pay、銀行振込、代金引換、店頭払いに対応。分割払い・リボ払いもご利用いただけます。</p></article>
+        <article><h3>配送について</h3><p>全国送料無料。在庫品はご注文から2〜4営業日で発送します。受注生産品は約3〜4週間。日時指定もできます。</p></article>
+        <article><h3>返品・交換</h3><p>お届けから30日以内・未使用であれば返品できます。サイズ違いのリングは、サイズ直し1回無料で対応します。</p></article>
+        <article><h3>リングサイズ</h3><p>サイズがわからない方は、内周の長さから号数を確認できます。<button class="link" type="button" data-open-size>サイズ表を見る</button></p></article>
+      </div>
+    </section>
+
+    <section class="faq shell" aria-labelledby="faq-title">
+      <h2 class="sec-title" id="faq-title"><span>FAQ</span>よくある質問</h2>
+      <details><summary>注文してから届くまで、何日かかりますか？</summary><p>在庫品は2〜4営業日で発送します。サイズが在庫にないリングとブライダルは受注生産のため、約3〜4週間でお届けします。商品ページに目安を表示しています。</p></details>
+      <details><summary>プレゼント用に包んでもらえますか？</summary><p>ギフトラッピングは無料です。カートで「ギフトラッピングする」を選ぶと、メッセージカードも添えられます。金額のわかる書類は同封しません。</p></details>
+      <details><summary>サイズが合わなかったらどうなりますか？</summary><p>リングはお届け後のサイズ直しが1回無料です（ブライダルは何度でも無料）。未使用であれば30日以内の返品もできます。</p></details>
+      <details><summary>価格が変わることはありますか？</summary><p>金・プラチナの相場が大きく動いたときは、価格を見直すことがあります。ご注文時に表示されている価格でお届けします。</p></details>
+      <details><summary>店頭で実物を見られますか？</summary><p>すべての商品を店頭でご覧いただけます。来店予約をいただくと、ご希望の商品を用意してお待ちします。</p></details>
+    </section>
+
+    <section class="luna-band">
       <div class="shell">
-        <div class="section-heading" data-enter><h2>来店相談の流れ</h2></div>
-        <ol class="flow">
-          <li data-enter><h3>ご希望を伺う</h3><p>使いたい場面や好きな色、普段の服装を聞かせてください。</p></li>
-          <li data-enter><h3>店頭で比較</h3><p>素材の色やリングの幅を、自然光でも見比べます。</p></li>
-          <li data-enter><h3>お見積り</h3><p>加工の内容、費用、仕上がり予定をお伝えします。</p></li>
-        </ol>
-      </div>
-    </section>
-    <section class="demo-section shell" id="faq">
-      <div class="questions">
-        <h2>よくある質問</h2>
-        <details><summary>指輪のサイズだけ測れますか？</summary><p>店頭でサイズを測り、選び方を説明する想定です。</p></details>
-        <details><summary>持ち込みの石でも相談できますか？</summary><p>石の状態を確認したうえで、加工の可否をお伝えする設定です。</p></details>
-      </div>
-    </section>
-    <section class="contact-demo" id="contact">
-      <div class="shell">
-        <div><h2>来店・お直しのご相談</h2><p>制作サンプルです。サイト制作のご相談はLUNA AI ATELIERへ。</p><a class="demo-button" href="../../#contact">サイト制作について相談する</a></div>
-        <dl>
-          <div><dt>予約</dt><dd>ご希望の日時と相談内容</dd></div>
-          <div><dt>受付</dt><dd>11:00〜18:00</dd></div>
-          <div><dt>持ち物</dt><dd>お直しはお手持ちのジュエリー</dd></div>
-        </dl>
+        <p>このサンプルは <b>LUNA AI ATELIER</b> が制作しました。<br>カート・商品ページ・注文の流れまで、ネットで注文できるホームページもおつくりします。</p>
+        <a class="btn btn-gold" href="../../#contact">ネットショップ付きサイトを相談する</a>
       </div>
     </section>
   </main>
-  <footer class="demo-footer"><div class="shell"><p>店舗・商品・受付時間は架空の設定です。 写真はすべてイメージです。</p><a href="../../#works">制作事例一覧</a></div></footer>
+
+  <footer class="site-foot">
+    <div class="shell foot-grid">
+      <div><p class="brand-ja">澄石ジュエリー</p><p class="muted">〒000-0000 東京都千代田区〇〇1-1-1<br>営業 11:00〜19:00（水曜定休）</p></div>
+      <ul><li><a href="#shop" data-go-cat="ring">リング</a></li><li><a href="#shop" data-go-cat="necklace">ネックレス</a></li><li><a href="#shop" data-go-cat="earring">ピアス</a></li><li><a href="#shop" data-go-cat="bridal">ブライダル</a></li></ul>
+      <ul><li><a href="#guide">ご利用ガイド</a></li><li><button class="link" type="button" data-open-size>リングサイズ表</button></li><li><button class="link" type="button" data-open-law>特定商取引法に基づく表記</button></li><li><button class="link" type="button" data-open-reserve>来店予約</button></li></ul>
+    </div>
+    <div class="shell foot-note"><p>店舗・商品・価格・住所はすべて架空の設定です。写真はイメージです。実際の注文・決済・予約は行われず、入力した内容はどこにも送信されません。</p><a href="../../#works">制作事例一覧</a></div>
+  </footer>
+
+  <!-- 商品詳細 -->
+  <dialog class="modal pd" id="pd" aria-labelledby="pd-title">
+    <button class="x" type="button" data-close aria-label="閉じる">×</button>
+    <div class="pd-body" data-pd></div>
+  </dialog>
+
+  <!-- カート -->
+  <dialog class="drawer" id="cart" aria-labelledby="cart-title">
+    <div class="drawer-head"><h2 id="cart-title">カート</h2><button class="x" type="button" data-close aria-label="閉じる">×</button></div>
+    <div class="drawer-body" data-cart-body></div>
+    <div class="drawer-foot" data-cart-foot></div>
+  </dialog>
+
+  <!-- ご購入手続き -->
+  <dialog class="modal co" id="co" aria-labelledby="co-title">
+    <button class="x" type="button" data-close aria-label="閉じる">×</button>
+    <div class="co-body">
+      <h2 id="co-title">ご購入手続き</h2>
+      <p class="sample-warn">制作サンプルです。実際の注文・決済は行われず、入力内容はどこにも送信・保存されません。本当の個人情報は入力しないでください。</p>
+      <ol class="steps" aria-label="手続きの進み具合"><li data-step-ind="1" aria-current="step">お届け先</li><li data-step-ind="2">お支払い</li><li data-step-ind="3">確認</li></ol>
+      <form data-co-form novalidate>
+        <fieldset data-step="1">
+          <legend class="sr">お届け先</legend>
+          <div class="field-row">
+            <label>お名前<span class="req">必須</span><input name="name" required placeholder="〇〇 〇〇" autocomplete="off"></label>
+            <label>電話番号<span class="req">必須</span><input name="tel" required inputmode="tel" placeholder="000-0000-0000" autocomplete="off"></label>
+          </div>
+          <label>メールアドレス<span class="req">必須</span><input name="mail" type="email" required placeholder="〇〇@example.com" autocomplete="off"></label>
+          <div class="field-row">
+            <label>郵便番号<span class="req">必須</span><input name="zip" required inputmode="numeric" placeholder="000-0000" autocomplete="off"></label>
+            <label>お届け希望日<select name="date" data-dates></select></label>
+          </div>
+          <label>ご住所<span class="req">必須</span><input name="addr" required placeholder="東京都千代田区〇〇1-1-1" autocomplete="off"></label>
+          <label>お届け時間帯<select name="time"><option>指定なし</option><option>午前中</option><option>14〜16時</option><option>16〜18時</option><option>18〜20時</option><option>19〜21時</option></select></label>
+          <p class="err" data-err role="alert"></p>
+          <div class="co-actions"><button class="btn btn-dark" type="button" data-next>お支払い方法へ</button></div>
+        </fieldset>
+        <fieldset data-step="2" hidden>
+          <legend class="sr">お支払い方法</legend>
+          <div class="pay">
+            <label><input type="radio" name="pay" value="クレジットカード" checked><span><b>クレジットカード</b><small>VISA / Mastercard / JCB / AMEX / Diners　分割・リボ払いも可。本番ではカード会社の安全な決済画面に移動します。</small></span></label>
+            <label><input type="radio" name="pay" value="Amazon Pay"><span><b>Amazon Pay</b><small>Amazonアカウントに登録済みのお支払い方法を使えます。</small></span></label>
+            <label><input type="radio" name="pay" value="銀行振込（前払い）"><span><b>銀行振込（前払い）</b><small>ご入金を確認してから発送します。</small></span></label>
+            <label><input type="radio" name="pay" value="代金引換"><span><b>代金引換</b><small>30万円までのご注文で利用できます。手数料無料。</small></span></label>
+            <label><input type="radio" name="pay" value="店頭受け取り・店頭払い"><span><b>店頭受け取り・店頭払い</b><small>ご用意ができたらメールでお知らせします。</small></span></label>
+          </div>
+          <div class="co-actions"><button class="btn btn-line-dark" type="button" data-prev>戻る</button><button class="btn btn-dark" type="button" data-next>確認画面へ</button></div>
+        </fieldset>
+        <fieldset data-step="3" hidden>
+          <legend class="sr">ご注文内容の確認</legend>
+          <div data-review></div>
+          <div class="co-actions"><button class="btn btn-line-dark" type="button" data-prev>戻る</button><button class="btn btn-gold" type="submit">注文を確定する（見本）</button></div>
+        </fieldset>
+      </form>
+      <div class="done" data-done hidden>
+        <p class="done-mark" aria-hidden="true">✓</p>
+        <h3>ご注文ありがとうございました（見本）</h3>
+        <p>注文番号 <b data-order-no></b></p>
+        <p class="muted">本番のサイトでは、このあと確認メールが届き、お店の管理画面に注文が入ります。サンプルのため、実際の注文は行われていません。</p>
+        <button class="btn btn-dark" type="button" data-close>お買いものを続ける</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 来店予約 -->
+  <dialog class="modal small" id="reserve" aria-labelledby="reserve-title">
+    <button class="x" type="button" data-close aria-label="閉じる">×</button>
+    <div class="co-body">
+      <h2 id="reserve-title">来店予約</h2>
+      <p class="sample-warn">制作サンプルです。予約は行われず、入力内容はどこにも送信されません。</p>
+      <form data-reserve-form>
+        <div class="field-row">
+          <label>ご希望日<select name="date" data-dates-r></select></label>
+          <label>時間<select name="time"><option>11:00</option><option>13:00</option><option>15:00</option><option>17:00</option></select></label>
+        </div>
+        <label>ご相談内容<select name="topic"><option>婚約指輪</option><option>結婚指輪</option><option>リング・ネックレスの試着</option><option>リフォーム・お直し</option></select></label>
+        <div class="co-actions"><button class="btn btn-gold" type="submit">予約内容を確認する（見本）</button></div>
+        <p class="ok" data-reserve-ok role="status"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- リングサイズ表 -->
+  <dialog class="modal small" id="size" aria-labelledby="size-title">
+    <button class="x" type="button" data-close aria-label="閉じる">×</button>
+    <div class="co-body">
+      <h2 id="size-title">リングサイズ表</h2>
+      <p>普段つけているリングの内側をぐるりと測った長さ（内周）から、号数を選べます。迷ったときは大きいほうがおすすめです。</p>
+      <div class="table-wrap"><table class="size-table"><thead><tr><th scope="col">号数</th><th scope="col">内周</th><th scope="col">直径</th></tr></thead><tbody data-size-rows></tbody></table></div>
+      <p class="muted">9〜13号は在庫があり、2〜4営業日で発送します。ほかのサイズは受注生産（約3〜4週間）です。</p>
+    </div>
+  </dialog>
+
+  <!-- 特定商取引法に基づく表記 -->
+  <dialog class="modal small" id="law" aria-labelledby="law-title">
+    <button class="x" type="button" data-close aria-label="閉じる">×</button>
+    <div class="co-body">
+      <h2 id="law-title">特定商取引法に基づく表記（見本）</h2>
+      <dl class="law-dl">
+        <div><dt>販売業者</dt><dd>株式会社〇〇</dd></div>
+        <div><dt>運営責任者</dt><dd>〇〇 〇〇</dd></div>
+        <div><dt>所在地</dt><dd>〒000-0000 東京都千代田区〇〇1-1-1</dd></div>
+        <div><dt>電話番号</dt><dd>000-0000-0000（受付 11:00〜19:00）</dd></div>
+        <div><dt>販売価格</dt><dd>各商品ページに税込価格で表示</dd></div>
+        <div><dt>商品代金以外の費用</dt><dd>なし（送料・代引手数料・ラッピングは無料）</dd></div>
+        <div><dt>お支払い時期</dt><dd>クレジットカード：ご注文時／銀行振込：ご注文から7日以内／代金引換：お受け取り時</dd></div>
+        <div><dt>お届け時期</dt><dd>在庫品：2〜4営業日で発送／受注生産品：約3〜4週間</dd></div>
+        <div><dt>返品について</dt><dd>お届けから30日以内・未使用に限り返品可。刻印入りの商品は返品できません。</dd></div>
+      </dl>
+      <p class="muted">サンプル用の表記です。本番では事業者さまの情報を正しく記載します。</p>
+    </div>
+  </dialog>
+
+  <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
 </body>
 </html>
