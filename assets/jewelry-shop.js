@@ -5,6 +5,9 @@
   var IMG = '../../assets/img/jewelry/';
   var CATS = { ring: 'リング', necklace: 'ネックレス', earring: 'ピアス', bridal: 'ブライダル' };
   var STOCK_SIZES = [9, 10, 11, 12, 13];
+  // Shopify の練習用ストア（開発ストア）につなぐ設定。両方を入れると、カートに「Shopifyの決済画面で試す」が出ます。
+  // token は Storefront API の公開用トークン（ページに載せてよい種類のもの）です。
+  var SHOP = { domain: '', token: '', api: '2026-10' };
 
   // opt: ring=サイズ, ring-e=サイズ+刻印, chain=チェーン長, pair=サイズ×2+刻印, none
   var P = [
@@ -241,7 +244,8 @@
       '<label class="gift-msg"' + (gift.on ? '' : ' hidden') + '>メッセージカード（任意・60文字まで）<textarea data-gift-msg maxlength="60" rows="2">' + esc(gift.msg) + '</textarea></label></div>';
     var sub = subtotal();
     foot.innerHTML = '<dl class="sum"><div><dt>小計</dt><dd>' + yen(sub) + '</dd></div><div><dt>送料</dt><dd>無料</dd></div><div class="total"><dt>合計（税込）</dt><dd>' + yen(sub) + '</dd></div></dl>' +
-      '<button class="btn btn-gold wide" type="button" data-checkout>ご購入手続きへ</button><p class="muted center">サンプルのため、実際の決済は行われません</p>';
+      '<button class="btn btn-gold wide" type="button" data-checkout>ご購入手続きへ</button><p class="muted center">サンプルのため、実際の決済は行われません</p>' +
+      (SHOP.domain && SHOP.token ? '<div class="shopify-demo"><button class="btn btn-line-dark wide" type="button" data-shopify>Shopifyの決済画面で試す（テストモード）</button><p class="muted">Shopifyの練習用ストアにつながります。実際の請求は発生しません。本物のカード番号は入力しないでください。</p><p class="err" data-shopify-err role="alert"></p></div>' : '');
   }
   function openCart() { renderCart(); if (!drawer.open) drawer.showModal(); }
   drawer.addEventListener('click', function (e) {
@@ -250,6 +254,7 @@
     if (t.dataset.lq != null) { var l = cart[t.dataset.lq]; l.qty = Math.max(1, Math.min(5, l.qty + Number(t.dataset.d))); save('sumiishi-cart', cart); updateCounts(); renderCart(); }
     if (t.dataset.rm != null) { cart.splice(Number(t.dataset.rm), 1); save('sumiishi-cart', cart); updateCounts(); renderCart(); }
     if (t.hasAttribute('data-checkout')) { drawer.close(); openCheckout(); }
+    if (t.hasAttribute('data-shopify')) shopifyCheckout(t);
   });
   drawer.addEventListener('change', function (e) {
     if (e.target.hasAttribute('data-gift')) { gift.on = e.target.checked; save('sumiishi-gift', gift); $('.gift-msg', drawer).hidden = !gift.on; }
@@ -257,6 +262,50 @@
   drawer.addEventListener('input', function (e) {
     if (e.target.hasAttribute('data-gift-msg')) { gift.msg = e.target.value; save('sumiishi-gift', gift); }
   });
+
+  // ---------- Shopify の決済画面につなぐ（テストモード） ----------
+  // 商品は Shopify 側でハンドル「sumiishi-（商品ID）」、オプション名「リングサイズ」「チェーンの長さ」で登録してある前提。
+  function shopifyQuery(query, variables) {
+    return fetch('https://' + SHOP.domain + '/api/' + SHOP.api + '/graphql.json', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': SHOP.token },
+      body: JSON.stringify({ query: query, variables: variables })
+    }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { if (j.errors && j.errors.length) throw new Error(j.errors[0].message); return j.data; });
+  }
+  function shopifyVariant(l) {
+    var so = [];
+    if (l.opts.size && byId[l.id].opt !== 'pair') so.push({ name: 'リングサイズ', value: l.opts.size + '号' });
+    if (l.opts.length) so.push({ name: 'チェーンの長さ', value: l.opts.length + 'cm' });
+    var q = so.length
+      ? 'query($h:String!,$so:[SelectedOptionInput!]!){product(handle:$h){variantBySelectedOptions(selectedOptions:$so){id}}}'
+      : 'query($h:String!){product(handle:$h){variants(first:1){nodes{id}}}}';
+    return shopifyQuery(q, { h: 'sumiishi-' + l.id, so: so }).then(function (d) {
+      var v = d.product && (so.length ? d.product.variantBySelectedOptions : (d.product.variants.nodes[0] || null));
+      if (!v) throw new Error(byId[l.id].name + ' がShopifyに見つかりません');
+      var attrs = [];
+      if (byId[l.id].opt === 'pair') attrs.push({ key: 'サイズ', value: l.opts.size + '号・' + l.opts.size2 + '号' });
+      if (l.opts.engrave) attrs.push({ key: '刻印', value: l.opts.engrave });
+      return { merchandiseId: v.id, quantity: l.qty, attributes: attrs };
+    });
+  }
+  function shopifyCheckout(btn) {
+    var err = $('[data-shopify-err]', drawer);
+    err.textContent = ''; btn.disabled = true; btn.textContent = 'Shopifyにつないでいます…';
+    Promise.all(cart.map(shopifyVariant)).then(function (lines) {
+      var input = { lines: lines };
+      if (gift.on) { input.attributes = [{ key: 'ギフトラッピング', value: 'する' }]; if (gift.msg) input.note = 'メッセージカード：' + gift.msg; }
+      return shopifyQuery('mutation($input:CartInput!){cartCreate(input:$input){cart{checkoutUrl} userErrors{message}}}', { input: input });
+    }).then(function (d) {
+      var r = d.cartCreate;
+      if (r.userErrors && r.userErrors.length) throw new Error(r.userErrors[0].message);
+      track('shopify_checkout');
+      location.href = r.cart.checkoutUrl;
+    }).catch(function (e) {
+      err.textContent = 'Shopifyにつなげませんでした（' + e.message + '）。';
+      btn.disabled = false; btn.textContent = 'Shopifyの決済画面で試す（テストモード）';
+    });
+  }
 
   // ---------- 購入手続き（見本） ----------
   var co = $('#co'), form = $('[data-co-form]'), step = 1;

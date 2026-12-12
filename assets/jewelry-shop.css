@@ -438,3 +438,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Shopify の決済画面で試す（設定したときだけ表示） */
+.shopify-demo { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); display: grid; gap: 6px; }
+.shopify-demo .muted { font-size: 11px; line-height: 1.6; }
